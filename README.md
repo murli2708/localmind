@@ -1,6 +1,15 @@
 # LocalMind — fully offline retrieval-augmented chat
 
-> Phase 4 starter. *Ask questions about your own documents, on a plane, with no server in sight.*
+![Phase](https://img.shields.io/badge/Phase%204-The%20Memory-7C3AED)
+![Status](https://img.shields.io/badge/status-scaffold%20%C2%B7%20building%20in%20public-orange)
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
+![Offline](https://img.shields.io/badge/network-0%20calls%20%C2%B7%20provably%20offline-success)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+> Phase 4 · The Memory. *Ask questions about your own documents, on a plane, with no server in sight.*
+
+> **Status — honest:** scaffold + engineering plan. The KPI targets are the contract;
+> on-device numbers are reported honestly per device as the engine comes together.
 
 ## Problem
 
@@ -24,6 +33,13 @@ small language model — all on-device, with a few hundred MB of RAM.
 ```
 
 State machine for one turn: `idle → retrieving → generating → done | error`.
+
+## Key design decisions & tradeoffs
+
+- **Offline is a guarantee, not a feature.** The data layer has *no* network dependency, and a test fails the build if any HTTP client is touched during the RAG flow. "Provably offline" only counts when it's enforced.
+- **Matryoshka embedding dims as a knob.** EmbeddingGemma's MRL lets you trade recall for RAM/speed (768/512/256/128) *without* re-embedding — exposed as a setting, not hardcoded.
+- **Contextual chunking over naive splits.** Prepend short doc/section context to each chunk before embedding; chunk boundaries are the #1 cause of failed retrieval.
+- **Everything heavy runs off the UI isolate.** Embedding, vector search, and decode live on Rust/native workers; the model and index load once and stay resident so the UI never stalls.
 
 ## Quickstart
 
@@ -49,6 +65,12 @@ flutter run
 - **MRL dim too small** → cheaper, but recall drops; expose dim (768/512/256/128) as a knob.
 - **Cold model load** stalls the first query — warm the SLM during ingestion.
 
+## Where this fits
+
+Part of the **[Edge AI Architect roadmap](https://github.com/murli2708/edge-ai-roadmap)** — a 6-month, 6-project build-in-public series.
+
+**Phase 4 of 6** · ← prev **[ZeroCopyVision](https://github.com/murli2708/zerocopyvision)** · next → **[AgentCanvas](https://github.com/murli2708/agentcanvas)** (Phase 5 · agents + generative UI)
+
 ## License
 
-MIT.
+MIT © Murli — see [LICENSE](LICENSE).
