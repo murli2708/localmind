@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="LocalMind — Phase 4 · The Memory · fully offline retrieval-augmented chat" width="100%"></p>
+
 # LocalMind — fully offline retrieval-augmented chat
 
 ![Phase](https://img.shields.io/badge/Phase%204-The%20Memory-7C3AED)
