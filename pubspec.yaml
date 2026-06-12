@@ -1,0 +1,23 @@
+name: localmind
+description: Fully offline retrieval-augmented chat over your own documents.
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.5.0
+  sqlite3: ^2.4.0
+  # sqlite-vec is loaded as a native extension; see lib/rag/vector_store.dart.
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
